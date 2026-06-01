@@ -18,10 +18,30 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var list<string>
      */
     protected $fillable = [
+        'username',
+        'password',
+        'full_name',
+        'phone',
+        'role_id',
         'name',
         'email',
-        'password',
+        'created_at',
+        'updated_at',
     ];
+
+    protected $dates = [
+        'deleted_at',
+    ];
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
 
     /**
      * The attributes that should be hidden for serialization.

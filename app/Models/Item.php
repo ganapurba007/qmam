@@ -3,8 +3,30 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Item extends Model
 {
-    //
+    use SoftDeletes;
+    protected $table = [
+        'name',
+        'description',
+        'price',
+        'category_id',
+        'img',
+        'is_active',
+        'created_at',
+        'updated_at'
+    ];
+    protected $dates = ['deleted_at'];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function order_items()
+    {
+        return $this->hasMany(Order_item::class);
+    }
 }
