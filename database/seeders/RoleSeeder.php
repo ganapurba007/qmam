@@ -15,20 +15,20 @@ class RoleSeeder extends Seeder
     {
         $roles = [
             [
+                'name' => 'Admin Role',
                 'role_name' => 'admin',
-                'description' => 'Admin Role'
             ],
             [
+                'name' => 'Cashier Role',
                 'role_name' => 'cashier',
-                'description' => 'Cashier Role'
             ],
             [
+                'name' => 'Chef Role',
                 'role_name' => 'chef',
-                'description' => 'Chef Role'
             ],
             [
+                'name' => 'Waiter Role',
                 'role_name' => 'customer',
-                'description' => 'Waiter Role'
             ]
         ];
         DB::table('roles')->insert($roles);
