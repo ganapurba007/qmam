@@ -16,19 +16,27 @@ class CategorySeeder extends Seeder
         $categories = [
             [
                 'cat_name' => 'Appetizer',
-                'description' => 'Appetizer Category'
+                'description' => 'Appetizer Category',
+                'created_at' => now(),
+                'updated_at' => now()
             ],
             [
                 'cat_name' => 'Main Course',
-                'description' => 'Main Course Category'
+                'description' => 'Main Course Category',
+                'created_at' => now(),
+                'updated_at' => now()
             ],
             [
                 'cat_name' => 'Dessert',
-                'description' => 'Dessert Category'
+                'description' => 'Dessert Category',
+                'created_at' => now(),
+                'updated_at' => now()
             ],
             [
                 'cat_name' => 'Drinks',
-                'description' => 'Drinks Category'
+                'description' => 'Drinks Category',
+                'created_at' => now(),
+                'updated_at' => now()
             ]
         ];
         DB::table('categories')->insert($categories);

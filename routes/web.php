@@ -1,23 +1,28 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\MenuController;
 use Illuminate\Support\Facades\Route;
 
 
 
-// Route::get('/dashboard', function () {
-//     return view('layouts.dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', function () {
+    return view('layouts.dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 Route::get('/home', function () {
-    return view('customer.home');
+    return view('layouts.dashboard');
 })->name('home');
-Route::get('/menu', function () {
-    return view('customer.menu');
-})->name('menu');
-Route::get('/cart', function () {
-    return view('customer.cart');
-})->name('cart');
 
+Route::get('/', function () {
+    return redirect()->route('home');
+});
+Route::get('/menu', [MenuController::class, 'index'])->name('menu');
+Route::get('/cart', [MenuController::class, 'cart'])->name('cart');
+Route::post('/cart/add', [MenuController::class, 'addToCart'])->name('cart.add');
+Route::post('/cart/update', [MenuController::class, 'updateCart'])->name('cart.update');
+Route::post('/cart/remove', [MenuController::class, 'remove'])
+    ->name('cart.remove');
+Route::get('/checkout', [MenuController::class, 'checkout'])->name('checkout');
 
 Route::middleware('auth')->group(function () {
     // Route::get('/', function () {
