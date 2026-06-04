@@ -21,7 +21,7 @@ return new class extends Migration
             $table->enum('status', ['pending', 'settlement', 'cooked']);
             $table->integer('table_number');
             $table->enum('payment_method', ['cash', 'qris']);
-            $table->string('text')->unique();
+            $table->string('text')->nullable();
             $table->timestamps();
             $table->softDeletes();
             $table->foreign('user_id')->references('id')->on('users');

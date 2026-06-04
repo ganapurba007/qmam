@@ -5,7 +5,12 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Item;
 use App\Models\Category;
+use App\Models\User;
+use App\Models\Order;
+use App\Models\Order_item;
+
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 class MenuController extends Controller
 {
@@ -141,7 +146,79 @@ class MenuController extends Controller
         if (empty($cart)) {
             return redirect()->route('cart')->with('error', 'Cart is empty');
         }
-        $tableNumber = Session::get('tableNumber');
+        $tableNumber = Session::get('table');
         return view('customer.checkout', compact('cart', 'tableNumber'));
+    }
+
+    public function storeOrder(Request $request)
+    {
+        $cart = Session::get('cart');
+        $tableNumber = Session::get('table');
+        if (empty($cart)) {
+            return redirect()->route('cart')->with('error', 'Cart is empty');
+        }
+
+        $validator = Validator::make($request->all(), [
+            'fullname' => 'required|string|max:255',
+            'phone' => 'required|string|max:15',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->route('checkout')
+                ->withErrors($validator);
+        }
+
+        $total = 0;
+        foreach ($cart as $item) {
+            $total += $item['price'] * $item['qty'];
+        }
+
+        $totalAmount = 0;
+        foreach ($cart as $item) {
+            $totalAmount += $item['qty'] * $item['qty'];
+
+            $itemDetails[] = [
+                'id' => $item['id'],
+                'price' => (int) $item['price']  + ($item['price'] * 0.10),
+                'quantity' => $item['qty'],
+                'name' => substr($item['name'], 0, 50),
+            ];
+        }
+
+        $user = User::firstOrCreate([
+            'name' => $request->input('fullname'),
+            'phone' => $request->input('phone'),
+            'role_id' => 4,
+        ]);
+        // dd($user);
+
+        $order = Order::create([
+            'order_code' => 'ORD-' . $tableNumber . '-' . time(),
+            'user_id' => $user->id,
+            'subtotal' => $totalAmount,
+            'tax' => $totalAmount * 0.10,
+            'grand_total' => $totalAmount + ($totalAmount * 0.10),
+            'status' => 'pending',
+            'table_number' => $tableNumber,
+            'payment_method' => $request->payment_method,
+            'text' => $request->text,
+        ]);
+
+        // dd($order);
+
+
+        foreach ($cart as $itemId => $item) {
+            Order_item::create([
+                'order_id' => $order->id,
+                'item_id' => $item['id'],
+                'price' => $item['price'] * $item['qty'],
+                'quantity' => $item['qty'],
+                'tax' => $item['price'] * 0.10,
+                'total_price' => $item['price'] * $item['qty'] + ($item['price'] * $item['qty'] * 0.10),
+            ]);
+        }
+
+        Session::forget('cart');
+        return redirect()->route('menu')->with('success', 'Order placed successfully');
     }
 }

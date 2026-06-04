@@ -95,7 +95,16 @@
  </script>
  <!-- End Google Map -->
  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
+    @if (session('success'))
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Order Confirmed',
+                text: "{{ session('success') }}",
+                confirmButtonColor: '#ffc107'
+            });
+        </script>
+    @endif
 
  <script>
     function updateCartBadge(count) {

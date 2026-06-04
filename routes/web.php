@@ -23,6 +23,7 @@ Route::post('/cart/update', [MenuController::class, 'updateCart'])->name('cart.u
 Route::post('/cart/remove', [MenuController::class, 'remove'])
     ->name('cart.remove');
 Route::get('/checkout', [MenuController::class, 'checkout'])->name('checkout');
+Route::post('/checkout/store', [MenuController::class, 'storeOrder'])->name('checkout.store');
 
 Route::middleware('auth')->group(function () {
     // Route::get('/', function () {

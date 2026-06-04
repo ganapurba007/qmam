@@ -24,7 +24,7 @@
                         </div>
                     @endif
 
-                    @if (!empty($carts) || count($carts) > 0)
+                    @if (!empty($carts))
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <h4 class="font-weight-bold mb-0">
                                 Shopping Cart
@@ -142,10 +142,10 @@
                                 </span>
                             </div>
 
-                            <button class="btn btn-warning btn-lg btn-block font-weight-bold">
+                            <a href="{{ route('checkout') }}" class="btn btn-warning btn-lg btn-block font-weight-bold">
                                 <i class="fa fa-credit-card mr-2"></i>
                                 Proceed to Payment
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
