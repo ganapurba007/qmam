@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('fullname');
             $table->string('phone');
             $table->unsignedBigInteger('role_id');
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->string('email')->unique()->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();

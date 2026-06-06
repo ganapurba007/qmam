@@ -162,6 +162,7 @@ class MenuController extends Controller
             'fullname' => 'required|string|max:255',
             'phone' => 'required|string|max:15',
         ]);
+        // dd($validator);
 
         if ($validator->fails()) {
             return redirect()->route('checkout')
@@ -175,7 +176,7 @@ class MenuController extends Controller
 
         $totalAmount = 0;
         foreach ($cart as $item) {
-            $totalAmount += $item['qty'] * $item['qty'];
+            $totalAmount += $item['price'] * $item['qty'];
 
             $itemDetails[] = [
                 'id' => $item['id'],
@@ -186,7 +187,7 @@ class MenuController extends Controller
         }
 
         $user = User::firstOrCreate([
-            'name' => $request->input('fullname'),
+            'fullname' => $request->input('fullname'),
             'phone' => $request->input('phone'),
             'role_id' => 4,
         ]);
@@ -219,6 +220,22 @@ class MenuController extends Controller
         }
 
         Session::forget('cart');
-        return redirect()->route('menu')->with('success', 'Order placed successfully');
+        return redirect()->route('checkout.success', ['orderId' => $order->order_code])->with('success', 'Order placed successfully');
+    }
+
+    public function checkoutSuccess($orderId)
+    {
+        $order = Order::where('order_code', $orderId)->first();
+        if (!$order) {
+            return redirect()->route('menu')->with('error', 'Order not found');
+        }
+        $orderItems = Order_item::where('order_id', $order->id)->get();
+
+        if ($order->payment_method == 'transfer') {
+            $order->status = 'settlemnt';
+            $order->save();
+        }
+
+        return view('customer.checkout_success', compact('order', 'orderItems'));
     }
 }

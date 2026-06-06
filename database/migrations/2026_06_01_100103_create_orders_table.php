@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('grand_total', 10, 2);
             $table->enum('status', ['pending', 'settlement', 'cooked']);
             $table->integer('table_number');
-            $table->enum('payment_method', ['cash', 'qris']);
+            $table->enum('payment_method', ['cash', 'transfer']);
             $table->string('text')->nullable();
             $table->timestamps();
             $table->softDeletes();

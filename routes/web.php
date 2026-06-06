@@ -24,6 +24,7 @@ Route::post('/cart/remove', [MenuController::class, 'remove'])
     ->name('cart.remove');
 Route::get('/checkout', [MenuController::class, 'checkout'])->name('checkout');
 Route::post('/checkout/store', [MenuController::class, 'storeOrder'])->name('checkout.store');
+Route::get('/checkout/success/{orderId}', [MenuController::class, 'checkoutSuccess'])->name('checkout.success');
 
 Route::middleware('auth')->group(function () {
     // Route::get('/', function () {
