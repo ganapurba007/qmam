@@ -170,7 +170,7 @@
                                 </div>
                                 <hr>
 
-                                <button type="submit" class="btn btn-warning btn-block font-weight-bold">
+                                <button type="submit" id="pay-button" class="btn btn-warning btn-block font-weight-bold">
                                     Confirm Order
                                 </button>
 
@@ -183,4 +183,117 @@
         </div>
     </section>
 
+    <script type="text/javascript" src="https://app.sandbox.midtrans.com/snap/snap.js"
+        data-client-key="{{ env('MIDTRANS_CLIENT_KEY') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const payButton = document.getElementById('pay-button');
+            const form = document.querySelector('form');
+
+            payButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                let paymentMethod = document.querySelector(
+                    'input[name="payment_method"]:checked'
+                );
+
+                if (!paymentMethod) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Payment Method',
+                        text: 'Please select a payment method.'
+                    });
+                    return;
+                }
+
+                paymentMethod = paymentMethod.value;
+                // Cash langsung submit form
+                if (paymentMethod === 'cash') {
+                    form.submit();
+                    return;
+                }
+
+                const formData = new FormData(form);
+
+                payButton.disabled = true;
+                payButton.innerHTML =
+                    '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+
+                fetch("{{ route('checkout.store') }}", {
+                        method: "POST",
+                        headers: {
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                            "Accept": "application/json"
+                        },
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+
+                        payButton.disabled = false;
+                        payButton.innerHTML = 'Pay Now';
+
+                        if (!data.snap_token) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Payment Failed',
+                                text: data.message || 'Snap token not found.'
+                            });
+                            return;
+                        }
+
+                        snap.pay(data.snap_token, {
+                            onSuccess: function(result) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Payment Success',
+                                    text: 'Thanks for your order.',
+                                    confirmButtonText: 'Show Order'
+                                }).then(() => {
+                                    window.location.href =
+                                        "/checkout/success/" + data.order_code;
+                                });
+                            },
+
+                            onPending: function(result) {
+                                Swal.fire({
+                                    icon: 'info',
+                                    title: 'Waiting Payment',
+                                    text: 'Please, finish your payment.'
+                                });
+                            },
+
+                            onError: function(result) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Payment Failed',
+                                    text: 'Something went wrong.'
+                                });
+                            },
+
+                            onClose: function() {
+                                Swal.fire({
+                                    icon: 'warning',
+                                    title: 'Payment Canceled',
+                                    text: 'You closed the payment window before completing the payment.'
+                                });
+                            }
+
+                        });
+
+                    })
+                    .catch(error => {
+                        console.error(error);
+                        payButton.disabled = false;
+                        payButton.innerHTML = 'Pay Now';
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Something went wrong',
+                            text: 'Can\'t process payment, please try again.'
+                        });
+                    });
+
+            });
+        });
+    </script>
 @endsection

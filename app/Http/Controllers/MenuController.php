@@ -154,73 +154,130 @@ class MenuController extends Controller
     {
         $cart = Session::get('cart');
         $tableNumber = Session::get('table');
+
         if (empty($cart)) {
-            return redirect()->route('cart')->with('error', 'Cart is empty');
+            return redirect()->route('cart')
+                ->with('error', 'Cart is empty');
         }
 
         $validator = Validator::make($request->all(), [
             'fullname' => 'required|string|max:255',
-            'phone' => 'required|string|max:15',
+            'phone'    => 'required|string|max:15',
         ]);
-        // dd($validator);
 
         if ($validator->fails()) {
-            return redirect()->route('checkout')
-                ->withErrors($validator);
+            return redirect()
+                ->route('checkout')
+                ->withErrors($validator)
+                ->withInput();
         }
 
-        $total = 0;
-        foreach ($cart as $item) {
-            $total += $item['price'] * $item['qty'];
-        }
-
+        $itemDetails = [];
         $totalAmount = 0;
-        foreach ($cart as $item) {
-            $totalAmount += $item['price'] * $item['qty'];
 
+        foreach ($cart as $item) {
+            $subtotal = $item['price'] * $item['qty'];
+            $totalAmount += $subtotal;
             $itemDetails[] = [
-                'id' => $item['id'],
-                'price' => (int) $item['price']  + ($item['price'] * 0.10),
-                'quantity' => $item['qty'],
-                'name' => substr($item['name'], 0, 50),
+                'id'       => (string) $item['id'],
+                'price'    => (int) $item['price'],
+                'quantity' => (int) $item['qty'],
+                'name'     => substr($item['name'], 0, 50),
             ];
         }
 
-        $user = User::firstOrCreate([
-            'fullname' => $request->input('fullname'),
-            'phone' => $request->input('phone'),
-            'role_id' => 4,
-        ]);
-        // dd($user);
+        $tax = (int) ($totalAmount * 0.10);
+
+        // Tambahkan item pajak agar total item = gross_amount
+        $itemDetails[] = [
+            'id'       => 'TAX',
+            'price'    => $tax,
+            'quantity' => 1,
+            'name'     => 'Tax 10%',
+        ];
+
+        $grandTotal = $totalAmount + $tax;
+
+        $user = User::firstOrCreate(
+            [
+                'phone' => $request->phone
+            ],
+            [
+                'fullname' => $request->fullname,
+                'role_id'  => 4
+            ]
+        );
 
         $order = Order::create([
-            'order_code' => 'ORD-' . $tableNumber . '-' . time(),
-            'user_id' => $user->id,
-            'subtotal' => $totalAmount,
-            'tax' => $totalAmount * 0.10,
-            'grand_total' => $totalAmount + ($totalAmount * 0.10),
-            'status' => 'pending',
-            'table_number' => $tableNumber,
+            'order_code'     => 'ORD-' . $tableNumber . '-' . time(),
+            'user_id'        => $user->id,
+            'subtotal'       => $totalAmount,
+            'tax'            => $tax,
+            'grand_total'    => $grandTotal,
+            'status'         => 'pending',
+            'table_number'   => $tableNumber,
             'payment_method' => $request->payment_method,
-            'text' => $request->text,
+            'text'           => $request->text,
         ]);
 
-        // dd($order);
-
-
-        foreach ($cart as $itemId => $item) {
+        foreach ($cart as $item) {
+            $subtotal = $item['price'] * $item['qty'];
             Order_item::create([
-                'order_id' => $order->id,
-                'item_id' => $item['id'],
-                'price' => $item['price'] * $item['qty'],
-                'quantity' => $item['qty'],
-                'tax' => $item['price'] * 0.10,
-                'total_price' => $item['price'] * $item['qty'] + ($item['price'] * $item['qty'] * 0.10),
+                'order_id'    => $order->id,
+                'item_id'     => $item['id'],
+                'price'       => $subtotal,
+                'quantity'    => $item['qty'],
+                'tax'         => $subtotal * 0.10,
+                'total_price' => $subtotal + ($subtotal * 0.10),
             ]);
         }
 
-        Session::forget('cart');
-        return redirect()->route('checkout.success', ['orderId' => $order->order_code])->with('success', 'Order placed successfully');
+        // CASH
+        if ($request->payment_method == 'cash') {
+            Session::forget('cart');
+            return redirect()->route(
+                'checkout.success',
+                ['orderId' => $order->order_code]
+            )->with('success', 'Order placed successfully');
+        }
+
+        try {
+            \Midtrans\Config::$serverKey = env('MIDTRANS_SERVER_KEY');
+            \Midtrans\Config::$isProduction =
+                filter_var(
+                    env('MIDTRANS_IS_PRODUCTION', false),
+                    FILTER_VALIDATE_BOOLEAN
+                );
+            \Midtrans\Config::$isSanitized = true;
+            \Midtrans\Config::$is3ds = true;
+
+            $params = [
+                'transaction_details' => [
+                    'order_id'     => $order->order_code,
+                    'gross_amount' => (int) $grandTotal,
+                ],
+                'item_details' => $itemDetails,
+                'customer_details' => [
+                    'first_name' => $user->fullname ?? 'Guest',
+                    'phone'      => $user->phone,
+                ],
+            ];
+
+            \Log::info('MIDTRANS PARAMS', $params);
+
+            $snapToken = \Midtrans\Snap::getSnapToken($params);
+            return response()->json([
+                'status'      => 'success',
+                'snap_token'  => $snapToken,
+                'order_code'  => $order->order_code,
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('MIDTRANS ERROR : ' . $e->getMessage());
+            return response()->json([
+                'status'  => 'error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
     }
 
     public function checkoutSuccess($orderId)
@@ -232,7 +289,7 @@ class MenuController extends Controller
         $orderItems = Order_item::where('order_id', $order->id)->get();
 
         if ($order->payment_method == 'transfer') {
-            $order->status = 'settlemnt';
+            $order->status = 'settlement';
             $order->save();
         }
 
