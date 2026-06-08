@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - {{ config('app.name' ?? 'Laravel') }}</title>
-    <link rel="shortcut icon" href="{{ asset('img/hris-icon.png') }}" type="image/x-icon">
-    <link rel="shortcut icon" href="{{ asset('img/hris-icon.png') }}" type="image/png">
+    <link rel="shortcut icon" href="{{ asset('img/qmam-icon.webp') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('img/qmam-icon.webp') }}" type="image/webp">
 
     <link rel="stylesheet" href="{{ asset('template/be/assets/compiled/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('template/be/assets/compiled/css/app-dark.css') }}">
@@ -20,7 +20,7 @@
         <div class="row h-100">
             <div class="col-lg-5 col-12">
                 <div id="auth-left">
-                    <a href="#"><img src="{{ asset('img/hris-logo2.png') }}" alt="Logo"
+                    <a href="#"><img src="{{ asset('img/qmam-logo.png') }}" alt="Logo"
                             class="w-50 h-100"></a>
                     <h1 class="auth-title">Register</h1>
                     <p class="auth-subtitle mb-3">Input your data to register to our website.</p>

@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verify Email - {{ config('app.name') }}</title>
 
-    <link rel="shortcut icon" href="{{ asset('img/hris-icon.png') }}" type="image/x-icon">
-    <link rel="shortcut icon" href="{{ asset('img/hris-icon.png') }}" type="image/png">
+    <link rel="shortcut icon" href="{{ asset('img/qmam-icon.webp') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('img/qmam-icon.webp') }}" type="image/webp">
 
     <link rel="stylesheet" href="{{ asset('template/be/assets/compiled/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('template/be/assets/compiled/css/app-dark.css') }}">
@@ -25,7 +25,7 @@
 
                 <!-- Logo -->
                 <div class="text-center">
-                    <img src="{{ asset('img/hris-logo2.png') }}"
+                    <img src="{{ asset('img/qmam-logo.png') }}"
                         alt="Logo"
                         class="img-fluid w-50 h-100">
                 </div>

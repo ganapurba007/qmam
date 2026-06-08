@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') - TEMPLATE LARAVEL</title>
+    <title>@yield('title') - QMam</title>
 
     {{-- Choice --}}
     <link rel="stylesheet"
         href="{{ asset('template/be/assets/extensions/choices.js/public/assets/styles/choices.css') }}">
 
-    <link rel="shortcut icon" href="{{ asset('img/hris-icon.png') }}" type="image/x-icon">
-    <link rel="shortcut icon" href="{{ asset('img/hris-icon.png') }}" type="image/png">
+    <link rel="shortcut icon" href="{{ asset('img/qmam-icon.webp') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('img/qmam-icon.webp') }}" type="image/webp">
 
     <link rel="stylesheet" href="{{ asset('template/be/assets/compiled/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('template/be/assets/compiled/css/app-dark.css') }}">
@@ -177,7 +177,7 @@
                     </div>
                 </div>
             @endif
-            @yield('section')
+            @yield('content')
 
             <footer>
                 <div class="footer clearfix mb-0 text-muted">
@@ -212,6 +212,43 @@
     <script src="{{ asset('template/be/assets/extensions/flatpickr/flatpickr.min.js') }}"></script>
     <script src="{{ asset('template/be/assets/static/js/pages/date-picker.js') }}"></script>
 
+    {{-- SWEET ALERT --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            document.addEventListener('submit', function(e) {
+
+                if (!e.target.classList.contains('delete-form')) {
+                    return;
+                }
+
+                e.preventDefault();
+
+                const form = e.target;
+                const itemName = form.dataset.name || 'this data';
+
+                const title = form.dataset.title || 'Are you sure?';
+                const text = form.dataset.text || 'This data will be deleted.';
+
+                Swal.fire({
+                    title: title,
+                    text: text,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Delete',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+
+            });
+
+        });
+    </script>
 
 </body>
 
