@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\EmployeeController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -30,6 +31,7 @@ Route::get('/checkout/success/{orderId}', [MenuController::class, 'checkoutSucce
 
 Route::resource('categories', CategoryController::class);
 Route::resource('roles', RoleController::class);
+Route::resource('employees', EmployeeController::class);
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
