@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -28,6 +29,7 @@ Route::post('/checkout/store', [MenuController::class, 'storeOrder'])->name('che
 Route::get('/checkout/success/{orderId}', [MenuController::class, 'checkoutSuccess'])->name('checkout.success');
 
 Route::resource('categories', CategoryController::class);
+Route::resource('roles', RoleController::class);
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {

@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
-@section('title', 'Edit Category')
+@section('title', 'Edit Role')
 @section('link', route('categories.index'))
-@section('page-title', 'Edit Category')
+@section('page-title', 'Edit Role')
 @section('previous-title', 'List Data')
 @section('content')
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Models\Category;
 
 class CategoryController extends Controller
@@ -61,7 +62,12 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $validated = $request->validate([
-            'cat_name' => 'required|string|max:255|unique:categories,cat_name',
+            'cat_name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('categories', 'cat_name')->ignore($category->id),
+            ],
             'description' => 'required|string|max:255',
         ]);
 

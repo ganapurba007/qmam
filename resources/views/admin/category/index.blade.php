@@ -38,14 +38,19 @@
             <table class="table table-striped" id="table1">
                 <thead>
                     <tr>
+                        <th>#</th>
                         <th>Category Name</th>
                         <th>Description</th>
                         <th>Options</th>
                     </tr>
                 </thead>
                 <tbody>
+                  @php
+                    $no = 1;
+                  @endphp
                     @foreach ($categories as $category)
                         <tr>
+                            <td>{{ $no++ }}</td>
                             <td>{{ $category->cat_name }}</td>
                             <td>{{ $category->description }}</td>
                             <td>
