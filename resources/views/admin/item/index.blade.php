@@ -35,58 +35,88 @@
                     @endif
                 </div>
             </div>
-            <table class="table table-striped" id="table1">
+            <table class="table" id="table1">
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Image</th>
+                        <th width="50">#</th>
+                        <th width="100">Image</th>
                         <th>Name</th>
                         <th>Description</th>
-                        <th>Price</th>
-                        <th>Category</th>
-                        <th>Status</th>
-                        <th>Options</th>
+                        <th width="140">Price</th>
+                        <th width="150">Category</th>
+                        <th width="140">Status</th>
+                        <th width="180">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @php
-                        $no = 1;
-                    @endphp
                     @foreach ($items as $item)
                         <tr>
-                            <td>{{ $no++ }}</td>
+                            <td>{{ $loop->iteration }}</td>
+
                             <td>
-                                <div class="avatar avatar-lg">
-                                    <img src="{{ asset('img/items/' . $item->img) ?? asset('template/fe/images/f1.png') }}" alt="{{ $item->name }}">
+                                <div class="avatar avatar-xl">
+                                    <img src="{{ $item->img ? asset('img/items/' . $item->img) : asset('template/fe/images/f1.png') }}"
+                                        alt="{{ $item->name }}" class="rounded shadow-sm">
                                 </div>
                             </td>
-                            <td>{{ $item->name }}</td>
-                            <td>{{ $item->description }}</td>
-                            <td>Rp{{ number_format($item->price, 0, ',', '.') }}</td>
-                            <td>{{ $item->category->cat_name }}</td>
+
                             <td>
-                                @if ($item->is_active == 1)
-                                    <span class="badge bg-success">Available</span>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">
+                                        {{ $item->name }}
+                                    </h6>
+                                </div>
+                            </td>
+
+                            <td>
+                                <small class="text-muted">
+                                    {{ \Illuminate\Support\Str::limit(strip_tags($item->description), 80) }}
+                                </small>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-light-primary fs-6">
+                                    Rp {{ number_format($item->price, 0, ',', '.') }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-light-info">
+                                    {{ $item->category->cat_name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                @if ($item->is_active)
+                                    <span class="badge bg-success">
+                                        Available
+                                    </span>
                                 @else
-                                    <span class="badge bg-danger">Not Available</span>
+                                    <span class="badge bg-danger">
+                                        Not Available
+                                    </span>
                                 @endif
                             </td>
+
                             <td>
-                                <div class="d-flex gap-1">
-                                    <a href="{{ route('items.edit', $item->id) }}" class="btn btn-warning btn-sm">
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <form action="{{ route('items.updateStatus', $item->id) }}" method="POST"
+                                        class="mb-0">
+                                        @csrf
+                                        @method('PUT')
+
+                                        <div class="form-check form-switch m-0">
+                                            <input class="form-check-input" type="checkbox" name="is_active"
+                                                id="is_active{{ $item->id }}" value="1"
+                                                {{ $item->is_active ? 'checked' : '' }} onchange="this.form.submit()">
+                                        </div>
+                                    </form>
+
+                                    <a href="{{ route('items.edit', $item->id) }}" class="btn btn-warning btn-sm"
+                                        data-bs-toggle="tooltip" title="Edit Item">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
-
-                                    <form action="{{ route('items.destroy', $item->id) }}" method="POST"
-                                        class="delete-form m-0" data-title="Delete Item"
-                                        data-text="Item {{ $item->name }} will be permanently deleted.">
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button type="submit" class="btn btn-danger btn-sm">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
                                 </div>
                             </td>
                         </tr>

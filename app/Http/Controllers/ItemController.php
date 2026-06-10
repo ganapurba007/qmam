@@ -114,4 +114,14 @@ class ItemController extends Controller
         $item->delete();
         return redirect()->route('items.index')->with('success', 'Item deleted successfully');
     }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $item = Item::findOrFail($id);
+
+        $item->is_active = $request->has('is_active') ? 1 : 0;
+        $item->save();
+
+        return back()->with('success', 'Successfully updated status');
+    }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -34,6 +35,8 @@ Route::resource('categories', CategoryController::class);
 Route::resource('roles', RoleController::class);
 Route::resource('employees', EmployeeController::class);
 Route::resource('items', ItemController::class);
+Route::resource('orders', OrderController::class);
+Route::put('items/updateStatus/{id}', [ItemController::class, 'updateStatus'])->name('items.updateStatus');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
