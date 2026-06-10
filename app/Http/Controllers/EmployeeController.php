@@ -19,7 +19,7 @@ class EmployeeController extends Controller
 
     public function create()
     {
-        $roles = Role::orderBy('name', 'asc')->get();
+        $roles = Role::orderBy('name', 'asc')->where('role_name', '!=', 'customer')->get();
         return view('admin.employee.create', compact('roles'));
     }
 

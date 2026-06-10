@@ -87,6 +87,14 @@
                                         </form>
                                     @endif
                                 @endif
+                                @if (auth()->user()->role->role_name == 'chef')
+                                    @if ($order->status == 'settlement')
+                                        <form method="POST" action="{{ route('orders.cooked', $order->id) }}">
+                                            @csrf
+                                            <button type="submit" class="btn btn-success btn-sm">Cooked</button>
+                                        </form>
+                                    @endif
+                                @endif
                                 {{-- <div class="d-flex gap-1"> --}}
                                 {{-- 
                                     <a href="{{ route('orders.show', $order->id) }}" class="btn btn-info btn-sm">
