@@ -47,4 +47,12 @@ class OrderController extends Controller
     {
         //
     }
+
+    public function settlement(string $id)
+    {
+        $order = Order::find($id);
+        $order->status = 'Settlement';
+        $order->save();
+        return redirect()->route('orders.index')->with('success', 'Order settlement successfully');
+    }
 }

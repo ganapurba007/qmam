@@ -58,7 +58,11 @@
                     @foreach ($orders as $order)
                         <tr>
                             <td>{{ $no++ }}</td>
-                            <td>{{ $order->order_code }}</td>
+                            <td>
+                                <a href="{{ route('orders.show', $order->id) }}">
+                                    {{ $order->order_code }}
+                                </a>
+                            </td>
                             <td>{{ $order->user->fullname ?? '-' }}</td>
                             <td>Rp{{ number_format($order->grand_total, 0, ',', '.') }}</td>
                             <td>
@@ -75,13 +79,21 @@
                             <td>{{ $order->text ?? '-' }}</td>
                             <td>{{ $order->created_at->format('d M Y H:i:s') }}</td>
                             <td>
-                                <div class="d-flex gap-1">
-
+                                @if (auth()->user()->role->role_name == 'admin' || auth()->user()->role->role_name == 'cashier')
+                                    @if ($order->status == 'pending' && $order->payment_method == 'cash')
+                                        <form method="POST" action="{{ route('orders.settlement', $order->id) }}">
+                                            @csrf
+                                            <button type="submit" class="btn btn-success btn-sm">Settlement</button>
+                                        </form>
+                                    @endif
+                                @endif
+                                {{-- <div class="d-flex gap-1"> --}}
+                                {{-- 
                                     <a href="{{ route('orders.show', $order->id) }}" class="btn btn-info btn-sm">
                                         <i class="bi bi-eye-fill"></i>
-                                    </a>
+                                    </a> --}}
 
-                                    {{-- <a href="{{ route('orders.edit', $order->id) }}" class="btn btn-warning btn-sm">
+                                {{-- <a href="{{ route('orders.edit', $order->id) }}" class="btn btn-warning btn-sm">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
 
@@ -95,7 +107,7 @@
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form> --}}
-                                </div>
+                                {{-- </div> --}}
                             </td>
                         </tr>
                     @endforeach

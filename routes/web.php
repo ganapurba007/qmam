@@ -32,6 +32,10 @@ Route::middleware('role:admin|cashier|chef')->group(function () {
     Route::resource('orders', OrderController::class);
 });
 
+Route::middleware('role:admin|cashier')->group(function () {
+    Route::post('orders/settlement/{id}', [OrderController::class, 'settlement'])->name('orders.settlement');
+});
+
 Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 Route::get('/cart', [MenuController::class, 'cart'])->name('cart');
 Route::post('/cart/add', [MenuController::class, 'addToCart'])->name('cart.add');
