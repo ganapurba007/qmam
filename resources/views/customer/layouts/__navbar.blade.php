@@ -1,7 +1,7 @@
     <header class="header_section fixed-top bg-dark">
         <div class="container">
             <nav class="navbar navbar-expand-lg custom_nav-container">
-                <a class="navbar-brand" href="index.html">
+                <a class="navbar-brand" href="#">
                     <span>
                         <img src="{{ asset('img/qmam-logo.png') }}" alt="Logo-qmam" class="img-fluid" style="width: 150px;">
                     </span>
@@ -16,15 +16,15 @@
                 <div class="collapse navbar-collapse fixed" id="navbarSupportedContent">
                     <ul class="navbar-nav  mx-auto ">
                         <li class="nav-item {{ request()->is('home') ? 'active' : '' }}">
-                            <a class="nav-link" href="{{ route('home') }}">Home <span
+                            <a class="nav-link" href="{{ route('menu') }}">Home <span
                                     class="sr-only">(current)</span></a>
                         </li>
                         <li class="nav-item {{ request()->is('menu') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('menu') }}">Menu</a>
                         </li>
-                        <li class="nav-item {{ request()->is('cart') ? 'active' : '' }}">
+                        {{-- <li class="nav-item {{ request()->is('cart') ? 'active' : '' }}">
                             <a class="nav-link" href="about.html">About</a>
-                        </li>
+                        </li> --}}
 
                     </ul>
                     <div class="user_option">

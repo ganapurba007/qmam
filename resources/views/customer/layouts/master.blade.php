@@ -5,7 +5,7 @@
 
 
 {{-- ABOUT --}}
-<section class="about_section layout_padding">
+{{-- <section class="about_section layout_padding">
     <div class="container  ">
 
         <div class="row">
@@ -37,11 +37,11 @@
             </div>
         </div>
     </div>
-</section>
+</section> --}}
 {{-- END ABOUT --}}
 
 {{-- BOOKING --}}
-<section class="book_section layout_padding">
+{{-- <section class="book_section layout_padding">
     <div class="container">
         <div class="heading_container">
             <h2>
@@ -98,7 +98,7 @@
             </div>
         </div>
     </div>
-</section>
+</section> --}}
 {{-- END BOOKING --}}
 
 @include('customer.layouts.__footer')

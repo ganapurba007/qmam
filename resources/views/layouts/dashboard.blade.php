@@ -92,55 +92,39 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
-                        <li class="sidebar-item {{ request()->is('employees') ? 'active' : '' }}">
-                            <a href="#" class='sidebar-link'>
-                                <i class="bi bi-people-fill"></i>
-                                <span>Employees</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ request()->is('departments') ? 'active' : '' }}">
-                            <a href="#" class='sidebar-link'>
-                                <i class="bi bi-briefcase"></i>
-                                <span>Deparments</span>
-                            </a>
-                        </li>
                         <li class="sidebar-item {{ request()->is('roles') ? 'active' : '' }}">
-                            <a href="#" class='sidebar-link'>
+                            <a href="{{ route('roles.index') }}" class='sidebar-link'>
                                 <i class="bi bi-tag"></i>
                                 <span>Roles</span>
                             </a>
                         </li>
-
-                        <li class="sidebar-item {{ request()->is('tasks') ? 'active' : '' }}">
-                            <a href="#) }}" class='sidebar-link'>
-                                <i class="bi bi-check-circle-fill"></i>
-                                <span>Tasks</span>
+                        <li class="sidebar-item {{ request()->is('employees') ? 'active' : '' }}">
+                            <a href="{{ route('employees.index') }}" class='sidebar-link'>
+                                <i class="bi bi-people-fill"></i>
+                                <span>Employees</span>
                             </a>
                         </li>
-
-                        <li class="sidebar-item {{ request()->is('presences') ? 'active' : '' }}">
-                            <a href="#) }}" class='sidebar-link'>
-                                <i class="bi bi-table"></i>
-                                <span>Presences</span>
+                        <li class="sidebar-item {{ request()->is('categories') ? 'active' : '' }}">
+                            <a href="{{ route('categories.index') }}" class='sidebar-link'>
+                                <i class="bi bi-tag"></i>
+                                <span>Categories</span>
                             </a>
                         </li>
-
-                        <li class="sidebar-item {{ request()->is('payrolls') ? 'active' : '' }}">
-                            <a href="#) }}" class='sidebar-link'>
-                                <i class="bi bi-currency-dollar"></i>
-                                <span>Payrolls</span>
+                        <li class="sidebar-item {{ request()->is('items') ? 'active' : '' }}">
+                            <a href="{{ route('items.index') }}" class='sidebar-link'>
+                                <i class="bi bi-menu-button-wide-fill"></i>
+                                <span>Items</span>
                             </a>
                         </li>
-
-                        <li class="sidebar-item {{ request()->is('leave_requests') ? 'active' : '' }}">
-                            <a href="#) }}" class='sidebar-link'>
-                                <i class="bi bi-shift-fill"></i>
-                                <span>Leave Request</span>
+                        <li class="sidebar-item {{ request()->is('orders') ? 'active' : '' }}">
+                            <a href="{{ route('orders.index') }}" class='sidebar-link'>
+                                <i class="bi bi-receipt-cutoff"></i>
+                                <span>Orders</span>
                             </a>
                         </li>
 
                         <li class="sidebar-item ">
-                            <a href="#" class='sidebar-link'>
+                            <a href="{{ route('logout') }}" class='sidebar-link'>
                                 <i class="bi bi-box-arrow-right"></i>
                                 <span>Logout</span>
                             </a>
