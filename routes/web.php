@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ItemController;
@@ -11,16 +12,26 @@ use Illuminate\Support\Facades\Route;
 
 
 
-Route::get('/dashboard', function () {
-    return view('layouts.dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-Route::get('/home', function () {
-    return view('layouts.dashboard');
-})->name('home');
-
 Route::get('/', function () {
     return redirect()->route('home');
 });
+
+Route::middleware('role:admin')->group(function () {
+    Route::resource('categories', CategoryController::class);
+    Route::resource('items', ItemController::class);
+    Route::resource('roles', RoleController::class);
+    Route::resource('employees', EmployeeController::class);
+});
+
+Route::middleware('role:admin|cashier|chef')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
+    Route::get('/dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
+    Route::get('/home', [DashboardController::class, 'index'])->name('home');
+    Route::resource('items', ItemController::class);
+    Route::put('items/updateStatus/{id}', [ItemController::class, 'updateStatus'])->name('items.updateStatus');
+    Route::resource('orders', OrderController::class);
+});
+
 Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 Route::get('/cart', [MenuController::class, 'cart'])->name('cart');
 Route::post('/cart/add', [MenuController::class, 'addToCart'])->name('cart.add');
@@ -30,13 +41,6 @@ Route::post('/cart/remove', [MenuController::class, 'remove'])
 Route::get('/checkout', [MenuController::class, 'checkout'])->name('checkout');
 Route::post('/checkout/store', [MenuController::class, 'storeOrder'])->name('checkout.store');
 Route::get('/checkout/success/{orderId}', [MenuController::class, 'checkoutSuccess'])->name('checkout.success');
-
-Route::resource('categories', CategoryController::class);
-Route::resource('roles', RoleController::class);
-Route::resource('employees', EmployeeController::class);
-Route::resource('items', ItemController::class);
-Route::resource('orders', OrderController::class);
-Route::put('items/updateStatus/{id}', [ItemController::class, 'updateStatus'])->name('items.updateStatus');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {

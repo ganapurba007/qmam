@@ -25,8 +25,8 @@
     <link rel="stylesheet" href="{{ asset('template/be/assets/extensions/flatpickr/flatpickr.min.css') }}">
 
     {{-- Icon --}}
-    <link rel="stylesheet" href="{{ asset('template\assets\extensions\@icon\dripicons\dripicons.css') }}">
-    <link rel="stylesheet" href="{{ asset('template\assets\compiled\css\ui-icons-dripicons.css') }}">
+    <link rel="stylesheet" href="{{ asset('template\be\assets\extensions\@icon\dripicons\dripicons.css') }}">
+    <link rel="stylesheet" href="{{ asset('template\be\assets\compiled\css\ui-icons-dripicons.css') }}">
 </head>
 
 <body>
@@ -72,7 +72,7 @@
                         </div>
                     </div>
                 </div>
-
+                {{-- {{ dd(auth()->user()->role->role_name) }} --}}
                 <div class="sidebar-menu">
                     <ul class="menu">
                         <div class="d-flex align-items-center">
@@ -80,56 +80,72 @@
                                 <img src="{{ asset('template/be/assets/compiled/svg/favicon.svg') }}"
                                     alt="User Images">
                             </div>
-                            <div class="ms-3 name">
-                                <h5 class="font-bold">{{ auth()->user()->employee->fullname ?? 'User' }}</h5>
-                                {{-- <h6 class="text-muted mb-0">@johnducky</h6> --}}
+                            <div class="ms-3">
+                                <h6 class="mb-0 fw-bold">
+                                    {{ auth()->user()->fullname ?? 'User' }}
+                                </h6>
+                                <small class="text-muted">
+                                    {{ ucfirst(auth()->user()->role->role_name) ?? '-' }}
+                                </small>
                             </div>
                         </div>
-                        <li class="sidebar-title">Menu</li>
                         <li class="sidebar-item {{ request()->is('dashboard') ? 'active' : '' }} ">
                             <a href="{{ route('dashboard') }}" class='sidebar-link'>
                                 <i class="bi bi-grid-fill"></i>
                                 <span>Dashboard</span>
                             </a>
                         </li>
-                        <li class="sidebar-item {{ request()->is('roles') ? 'active' : '' }}">
-                            <a href="{{ route('roles.index') }}" class='sidebar-link'>
-                                <i class="bi bi-tag"></i>
-                                <span>Roles</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ request()->is('employees') ? 'active' : '' }}">
-                            <a href="{{ route('employees.index') }}" class='sidebar-link'>
-                                <i class="bi bi-people-fill"></i>
-                                <span>Employees</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ request()->is('categories') ? 'active' : '' }}">
-                            <a href="{{ route('categories.index') }}" class='sidebar-link'>
-                                <i class="bi bi-tag"></i>
-                                <span>Categories</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ request()->is('items') ? 'active' : '' }}">
-                            <a href="{{ route('items.index') }}" class='sidebar-link'>
-                                <i class="bi bi-menu-button-wide-fill"></i>
-                                <span>Items</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item {{ request()->is('orders') ? 'active' : '' }}">
-                            <a href="{{ route('orders.index') }}" class='sidebar-link'>
-                                <i class="bi bi-receipt-cutoff"></i>
-                                <span>Orders</span>
-                            </a>
-                        </li>
-
+                        @if (auth()->user()->role->role_name == 'admin')
+                            <li class="sidebar-item {{ request()->is('roles') ? 'active' : '' }}">
+                                <a href="{{ route('roles.index') }}" class='sidebar-link'>
+                                    <i class="bi bi-tag"></i>
+                                    <span>Roles</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item {{ request()->is('employees') ? 'active' : '' }}">
+                                <a href="{{ route('employees.index') }}" class='sidebar-link'>
+                                    <i class="bi bi-people-fill"></i>
+                                    <span>Employees</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item {{ request()->is('categories') ? 'active' : '' }}">
+                                <a href="{{ route('categories.index') }}" class='sidebar-link'>
+                                    <i class="bi bi-tag"></i>
+                                    <span>Categories</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item {{ request()->is('items') ? 'active' : '' }}">
+                                <a href="{{ route('items.index') }}" class='sidebar-link'>
+                                    <i class="bi bi-menu-button-wide-fill"></i>
+                                    <span>Items</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item {{ request()->is('orders') ? 'active' : '' }}">
+                                <a href="{{ route('orders.index') }}" class='sidebar-link'>
+                                    <i class="bi bi-receipt-cutoff"></i>
+                                    <span>Orders</span>
+                                </a>
+                            </li>
+                        @elseif(in_array(auth()->user()->role->role_name, ['cashier', 'chef']))
+                            <li class="sidebar-item {{ request()->is('items') ? 'active' : '' }}">
+                                <a href="{{ route('items.index') }}" class='sidebar-link'>
+                                    <i class="bi bi-menu-button-wide-fill"></i>
+                                    <span>Items</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item {{ request()->is('orders') ? 'active' : '' }}">
+                                <a href="{{ route('orders.index') }}" class='sidebar-link'>
+                                    <i class="bi bi-receipt-cutoff"></i>
+                                    <span>Orders</span>
+                                </a>
+                            </li>
+                        @endif
                         <li class="sidebar-item ">
                             <a href="{{ route('logout') }}" class='sidebar-link'>
                                 <i class="bi bi-box-arrow-right"></i>
                                 <span>Logout</span>
                             </a>
                         </li>
-
                     </ul>
                 </div>
             </div>
