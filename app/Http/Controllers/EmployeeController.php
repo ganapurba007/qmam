@@ -31,7 +31,7 @@ class EmployeeController extends Controller
             'phone' => 'required|string|max:15',
             'email' => 'required|string|email|max:255|unique:users,email',
             'role_id' => 'required',
-            'password' => 'required|string|min:8|confirmed',
+            // 'password' => 'required|string|min:8|confirmed',
         ]);
 
         User::create($validated);

@@ -8,13 +8,12 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\TableController;
+use App\Http\Controllers\QrController;
 use Illuminate\Support\Facades\Route;
 
 
 
-// Route::get('/', function () {
-//     return redirect()->route('home');
-// });
 
 Route::middleware('role:admin')->group(function () {
     Route::resource('categories', CategoryController::class);
@@ -34,11 +33,19 @@ Route::middleware('role:admin|cashier|chef')->group(function () {
 
 Route::middleware('role:admin|cashier')->group(function () {
     Route::post('orders/settlement/{id}', [OrderController::class, 'settlement'])->name('orders.settlement');
+    Route::get('/qr/print-all', [QrController::class, 'printAll'])
+        ->name('qr.printAll');
+    Route::resource('qr', QrController::class);
+    Route::put('qr/updateStatus/{id}', [QrController::class, 'updateStatus'])->name('qr.updateStatus');
+    Route::get('/qr/{id}/print', [QrController::class, 'print'])
+        ->name('qr.print');
 });
 
 Route::middleware('role:chef')->group(function () {
     Route::post('orders/cooked/{id}', [OrderController::class, 'cooked'])->name('orders.cooked');
 });
+
+Route::get('/home', [TableController::class, 'index'])->name('home');
 
 Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 Route::get('/cart', [MenuController::class, 'cart'])->name('cart');
@@ -49,6 +56,12 @@ Route::post('/cart/remove', [MenuController::class, 'remove'])
 Route::get('/checkout', [MenuController::class, 'checkout'])->name('checkout');
 Route::post('/checkout/store', [MenuController::class, 'storeOrder'])->name('checkout.store');
 Route::get('/checkout/success/{orderId}', [MenuController::class, 'checkoutSuccess'])->name('checkout.success');
+
+Route::get('/tables', [TableController::class, 'index'])
+    ->name('tables.index');
+
+// Route::get('/menu', [CustomerController::class, 'menu'])
+//     ->name('customer.menu');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index']);

@@ -95,6 +95,7 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
+
                         @if (auth()->user()->role->role_name == 'admin')
                             <li class="sidebar-item {{ request()->is('roles') ? 'active' : '' }}">
                                 <a href="{{ route('roles.index') }}" class='sidebar-link'>
@@ -126,7 +127,18 @@
                                     <span>Orders</span>
                                 </a>
                             </li>
-                        @elseif(in_array(auth()->user()->role->role_name, ['cashier', 'chef']))
+                            @endif
+
+                            @if (in_array(auth()->user()->role->role_name , ['admin', 'cashier']))
+                                <li class="sidebar-item {{ request()->is('qr') ? 'active' : '' }}">
+                                    <a href="{{ route('qr.index') }}" class='sidebar-link'>
+                                        <i class="bi bi-table"></i>
+                                        <span>Tables</span>
+                                    </a>
+                                </li>
+                            @endif
+
+                        @if(in_array(auth()->user()->role->role_name, ['cashier', 'chef']))
                             <li class="sidebar-item {{ request()->is('items') ? 'active' : '' }}">
                                 <a href="{{ route('items.index') }}" class='sidebar-link'>
                                     <i class="bi bi-menu-button-wide-fill"></i>

@@ -67,7 +67,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="col-sm-6">
+                                {{-- <div class="col-sm-6">
                                     <div class="form-group mb-3">
                                         <label class="form-label" for="password">Password</label>
                                         <div class="input-group">
@@ -110,7 +110,7 @@
                                             </div>
                                         @enderror
                                     </div>
-                                </div>
+                                </div> --}}
                                 <div class="col-md-12">
                                     <div class="form-group mb-3">
                                         <label for="role_id" class="form-label">Role</label>
