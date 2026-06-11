@@ -47,15 +47,17 @@ Route::middleware('role:chef')->group(function () {
 
 Route::get('/home', [TableController::class, 'index'])->name('home');
 
-Route::get('/menu', [MenuController::class, 'index'])->name('menu');
-Route::get('/cart', [MenuController::class, 'cart'])->name('cart');
-Route::post('/cart/add', [MenuController::class, 'addToCart'])->name('cart.add');
-Route::post('/cart/update', [MenuController::class, 'updateCart'])->name('cart.update');
-Route::post('/cart/remove', [MenuController::class, 'remove'])
-    ->name('cart.remove');
-Route::get('/checkout', [MenuController::class, 'checkout'])->name('checkout');
-Route::post('/checkout/store', [MenuController::class, 'storeOrder'])->name('checkout.store');
-Route::get('/checkout/success/{orderId}', [MenuController::class, 'checkoutSuccess'])->name('checkout.success');
+Route::middleware('tableSession')->group(function () {
+    Route::get('/menu', [MenuController::class, 'index'])->name('menu');
+    Route::get('/cart', [MenuController::class, 'cart'])->name('cart');
+    Route::post('/cart/add', [MenuController::class, 'addToCart'])->name('cart.add');
+    Route::post('/cart/update', [MenuController::class, 'updateCart'])->name('cart.update');
+    Route::post('/cart/remove', [MenuController::class, 'remove'])
+        ->name('cart.remove');
+    Route::get('/checkout', [MenuController::class, 'checkout'])->name('checkout');
+    Route::post('/checkout/store', [MenuController::class, 'storeOrder'])->name('checkout.store');
+    Route::get('/checkout/success/{orderId}', [MenuController::class, 'checkoutSuccess'])->name('checkout.success');
+});
 
 Route::get('/tables', [TableController::class, 'index'])
     ->name('tables.index');
