@@ -15,9 +15,15 @@ class CheckTableMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!session('table')) {
-            return redirect()->route('home')->with('error', 'Please select a table or scan the QR code');
+        if ($request->filled('table')) {
+            session()->put('table', $request->table);
         }
+
+        if (!session()->has('table')) {
+            return redirect()->route('home')
+                ->with('error', 'Please select a table or scan the QR code');
+        }
+
         return $next($request);
     }
 }
