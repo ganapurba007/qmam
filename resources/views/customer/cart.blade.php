@@ -40,7 +40,7 @@
                                 <div class="card-body">
                                     <div class="row align-items-center">
                                         <div class="col-md-2 col-4 text-center">
-                                            <img src="{{ $cart['image'] ?? asset('template/fe/images/f1.png') }}"
+                                            <img src="{{ asset('img/items/' . $cart['image']) ?? asset('template/fe/images/f1.png') }}"
                                                 alt="{{ $cart['name'] }}" class="img-fluid rounded" style="max-height:90px;"
                                                 onerror="this.onerror=null;this.src='{{ asset('template/fe/images/f1.png') }}';">
                                         </div>
